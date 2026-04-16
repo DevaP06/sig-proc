@@ -18,8 +18,89 @@ class MainWindow(QtWidgets.QMainWindow):
     def __init__(self):
         super().__init__()
 
+        self.applyDarkMode()
         self.buildUI()
 
+    def applyDarkMode(self):
+        self.setStyleSheet("""
+            QMainWindow {
+                background-color: #1e1e1e;
+                color: #e0e0e0;
+            }
+            QWidget {
+                background-color: #1e1e1e;
+                color: #e0e0e0;
+                font-family: 'Segoe UI', sans-serif;
+            }
+            QMenuBar {
+                background-color: #252526;
+                color: #e0e0e0;
+                border-bottom: 1px solid #333333;
+            }
+            QMenuBar::item:selected {
+                background-color: #3e3e3e;
+            }
+            QMenu {
+                background-color: #252526;
+                color: #e0e0e0;
+                border: 1px solid #454545;
+            }
+            QMenu::item:selected {
+                background-color: #094771;
+            }
+            QToolBar {
+                background-color: #2d2d2d;
+                border-bottom: 1px solid #454545;
+            }
+            QStatusBar {
+                background-color: #007acc;
+                color: #ffffff;
+            }
+            QPushButton {
+                background-color: #333333;
+                border: 1px solid #454545;
+                color: #ffffff;
+                padding: 5px 15px;
+                border-radius: 2px;
+            }
+            QPushButton:hover {
+                background-color: #454545;
+            }
+            QPushButton:pressed {
+                background-color: #094771;
+            }
+            QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox {
+                background-color: #3c3c3c;
+                border: 1px solid #454545;
+                color: #ffffff;
+                padding: 3px;
+            }
+            QTabWidget::pane {
+                border: 1px solid #454545;
+            }
+            QTabBar::tab {
+                background-color: #2d2d2d;
+                padding: 8px 12px;
+                margin-right: 2px;
+            }
+            QTabBar::tab:selected {
+                background-color: #1e1e1e;
+                border-bottom: 2px solid #007acc;
+            }
+            QScrollBar:vertical {
+                border: none;
+                background: #1e1e1e;
+                width: 14px;
+                margin: 0px;
+            }
+            QScrollBar::handle:vertical {
+                background: #3e3e3e;
+                min-height: 20px;
+            }
+            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+                height: 0px;
+            }
+        """)
 
     def buildUI(self):
         self.buildMenuBar()
@@ -29,7 +110,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.setCentralWidget(self.editor)
         self.setContentsMargins(0,0,0,0)
 
-        self.setWindowTitle("Paper ECG")
+        self.setWindowTitle("ECGenius")
         # self.setWindowIcon(QtGui.QIcon('pythonlogo.png'))
 
         if sys.platform == "darwin" or sys.platform.startswith('linux'):
@@ -177,14 +258,14 @@ class MainWindow(QtWidgets.QMainWindow):
                     name="userGuideButton",
                     displayName="User Guide",
                     shortcut=None,
-                    statusTip="View User Guide on GitHub"
+                    statusTip="View User Guide"
                 ),
                 Qt.MenuAction(
                     owner=self,
                     name="reportIssueButton",
-                    displayName="Report An Issue",
+                    displayName="About",
                     shortcut=None,
-                    statusTip="Report and Issue on GitHub"
+                    statusTip="About ECGenius"
                 )
             ]
         )

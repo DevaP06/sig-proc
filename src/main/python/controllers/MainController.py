@@ -44,8 +44,15 @@ class MainController:
         self.window.editor.processEcgData.connect(self.confirmDigitization)
         self.window.editor.saveAnnotationsButtonClicked.connect(self.saveAnnotations)
 
-        self.window.reportIssueButton.triggered.connect(lambda: webbrowser.open('https://github.com/Tereshchenkolab/paper-ecg/issues'))
-        self.window.userGuideButton.triggered.connect(lambda: webbrowser.open('https://github.com/Tereshchenkolab/paper-ecg/blob/master/USER-GUIDE.md'))
+        self.window.reportIssueButton.triggered.connect(self.showAboutDialog)
+        self.window.userGuideButton.triggered.connect(lambda: webbrowser.open(str(Path('USER-GUIDE.md').absolute())))
+
+    def showAboutDialog(self):
+        about = MessageDialog(
+            title="About ECGenius",
+            message="ECGenius v1.0\n\nA powerful tool for digitizing paper ECG records.\n\nPersonalized Version."
+        )
+        about.exec_()
 
     def openImageFile(self):
 
